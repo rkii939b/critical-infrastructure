@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Readiness Assessment</h1>
+  <div class="row">
+    <div class="col-md-6">
+      <h4>Assessment questions</h4>
+      <ul class="list-group">
+        {% for q in questions %}
+          <li class="list-group-item">
+            <strong>{{ q.category }}</strong><br>
+            {{ q.question_text }}
+            <span class="badge bg-secondary float-end">weight {{ q.weight }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h4>Latest assessment</h4>
+      {% if latest %}
+        <dl class="row">
+          <dt class="col-sm-4">Title</dt>
+          <dd class="col-sm-8">{{ latest.title }}</dd>
+          <dt class="col-sm-4">Score</dt>
+          <dd class="col-sm-8">{{ latest.percentage_score }}%</dd>
+          <dt class="col-sm-4">Recorded</dt>
+          <dd class="col-sm-8">{{ latest.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</dd>
+        </dl>
+      {% else %}
+        <div class="alert alert-info">No readiness assessment recorded yet.</div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

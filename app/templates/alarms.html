@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Alarm Events</h1>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h4 class="card-title">Alarm deviation time series</h4>
+      <div id="alarm-time-series" style="height: 450px;"></div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Time Step</th>
+          <th>Component</th>
+          <th>Type</th>
+          <th>Severity</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for alarm in alarms %}
+        <tr>
+          <td>{{ alarm.time_step }}</td>
+          <td>{{ alarm.component_key }}</td>
+          <td>{{ alarm.alarm_type }}</td>
+          <td>{{ alarm.severity }}</td>
+          <td>{{ alarm.message }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.29.1/dist/plotly.min.js"></script>
+  <script src="{{ url_for('static', filename='js/visualizations.js') }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderAlarmTimeSeries('alarm-time-series', '{{ url_for('api.alarms', role='faulty_testing') }}');
+    });
+  </script>
+{% endblock %}

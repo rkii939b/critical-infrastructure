@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>BPMN Viewer</h1>
+  <p>The model below is the synthetic crisis-response process for the KRITIS lab.</p>
+  <div class="alert alert-info">
+    This view embeds the BPMN model directly in the browser using bpmn-js.
+  </div>
+  <div class="card mb-3">
+    <div class="card-body">
+      <div id="bpmn-viewer" style="height: 620px; border: 1px solid #dee2e6; border-radius: 0.375rem;"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <p><strong>BPMN file:</strong> <a href="{{ url_for('static', filename='bpmn/crisis_response.bpmn') }}">crisis_response.bpmn</a></p>
+      <p>If needed, download the file and inspect it in a BPMN authoring tool.</p>
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="https://unpkg.com/bpmn-js@10.1.0/dist/bpmn-viewer.development.js"></script>
+  <script src="{{ url_for('static', filename='js/visualizations.js') }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderBpmnViewer('bpmn-viewer', '{{ url_for('static', filename='bpmn/crisis_response.bpmn') }}');
+    });
+  </script>
+{% endblock %}

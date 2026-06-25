@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Incidents</h1>
+  <div class="list-group">
+    {% for incident in incidents %}
+    <div class="list-group-item">
+      <div class="d-flex w-100 justify-content-between">
+        <h5 class="mb-1">{{ incident.title }}</h5>
+        <small>{{ incident.created_at.strftime('%Y-%m-%d') }}</small>
+      </div>
+      <p class="mb-1">{{ incident.explanation }}</p>
+      <small>Severity: {{ incident.severity }} | Status: {{ incident.status }} | Alarms: {{ incident.raw_alarm_count }}</small>
+    </div>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-12">
+      <h1>KRITIS Alarm & Dependency Lab</h1>
+      <p class="lead">A dataset-driven critical-infrastructure alarm and readiness lab built on Tennessee Eastman process data.</p>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Dataset Summary</h5>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Total runs: {{ summary.total_runs }}</li>
+            <li class="list-group-item">Total alarms: {{ summary.total_alarms }}</li>
+            <li class="list-group-item">Total incidents: {{ summary.total_incidents }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Readiness Snapshot</h5>
+          {% if summary.latest_readiness %}
+            <p>Latest assessment: {{ summary.latest_readiness.title }}</p>
+            <p>Score: {{ summary.latest_readiness.percentage_score }}%</p>
+            <p>Recorded at: {{ summary.latest_readiness.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+          {% else %}
+            <p>No readiness assessments recorded yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

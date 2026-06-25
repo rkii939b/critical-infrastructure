@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Simulation Runs</h1>
+  <div class="list-group">
+    {% for sim in simulations %}
+    <div class="list-group-item">
+      <h5 class="mb-1">{{ sim.scenario_name }}</h5>
+      <p class="mb-1">{{ sim.recommendation }}</p>
+      <small>Started: {{ sim.started_at.strftime('%Y-%m-%d %H:%M:%S') }} | Continuity risk: {{ sim.continuity_risk }}</small>
+    </div>
+    {% endfor %}
+  </div>
+{% endblock %}

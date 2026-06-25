@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Dependencies</h1>
+  <p>This page presents the synthetic critical-infrastructure dependency model for the KRITIS lab.</p>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <h4>Components</h4>
+      <ul class="list-group">
+        {% for comp in components %}
+          <li class="list-group-item">
+            <strong>{{ comp.display_name }}</strong> <span class="text-muted">({{ comp.sector }})</span>
+            <div>{{ comp.description }}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h4>Dependencies</h4>
+      <ul class="list-group">
+        {% for dep in dependencies %}
+          <li class="list-group-item">
+            <strong>{{ dep.source_component.display_name }}</strong> → <strong>{{ dep.target_component.display_name }}</strong>
+            <div>{{ dep.dependency_type }} / criticality: {{ dep.criticality }}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h4 class="card-title">Dependency graph</h4>
+      <div id="dependency-graph" style="height: 520px;"></div>
+    </div>
+  </div>
+
+  <div class="alert alert-secondary">
+    This dependency graph is rendered with Cytoscape.js using <code>/api/dependencies/graph</code>.
+  </div>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.26.1/dist/cytoscape.min.js"></script>
+  <script src="{{ url_for('static', filename='js/visualizations.js') }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderDependencyGraph('dependency-graph', '{{ url_for('api.dependency_graph') }}');
+    });
+  </script>
+{% endblock %}
